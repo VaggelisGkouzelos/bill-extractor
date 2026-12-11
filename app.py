@@ -9,7 +9,8 @@ import hashlib
 import hmac
 import json
 import os
-from datetime import datetime
+import threading
+from datetime import date, datetime
 from pathlib import Path
 
 import streamlit as st
@@ -22,6 +23,25 @@ from bill_extractor.schema import FORM_FIELDS
 SUBMISSIONS_DIR = Path("submissions")
 SAMPLES_DIR = Path("samples")
 MAX_EXTRACTIONS_PER_SESSION = 20
+DAILY_EXTRACTION_LIMIT = int(os.getenv("DAILY_EXTRACTION_LIMIT", "200"))
+
+
+@st.cache_resource
+def _daily_counter() -> dict:
+    """Process-wide counter shared by all visitors (resets on app restart)."""
+    return {"day": date.today(), "count": 0, "lock": threading.Lock()}
+
+
+def _reserve_daily_slot() -> bool:
+    """Cost guardrail for a public demo: cap model calls per day across all users."""
+    c = _daily_counter()
+    with c["lock"]:
+        if c["day"] != date.today():
+            c["day"], c["count"] = date.today(), 0
+        if c["count"] >= DAILY_EXTRACTION_LIMIT:
+            return False
+        c["count"] += 1
+        return True
 
 st.set_page_config(page_title="Λογαριασμός → Φόρμα", layout="wide")
 settings = get_settings()
@@ -66,6 +86,9 @@ file_id = hashlib.sha256(data).hexdigest()[:16]
 if st.session_state.get("file_id") != file_id:
     if st.session_state.get("n_extractions", 0) >= MAX_EXTRACTIONS_PER_SESSION:
         st.warning("Έφτασες το όριο εξαγωγών για αυτή την επίσκεψη.")
+        st.stop()
+    if not _reserve_daily_slot():
+        st.warning("Η εφαρμογή έφτασε το ημερήσιο όριο εξαγωγών. Δοκίμασε ξανά αύριο.")
         st.stop()
     try:
         with st.spinner("Διαβάζω τον λογαριασμό..."):

@@ -83,3 +83,24 @@ def test_access_code_gate(monkeypatch, tmp_path):
     assert at.error
     at.text_input[0].set_value("secret-123").run()
     assert len(at.file_uploader) == 1
+
+
+@pytest.mark.skipif(not (ROOT / "samples").exists(), reason="no samples")
+def test_daily_limit(monkeypatch, tmp_path):
+    import shutil
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    _fake(monkeypatch)
+    st.cache_resource.clear()
+    monkeypatch.setenv("DAILY_EXTRACTION_LIMIT", "1")
+    shutil.copytree(ROOT / "samples", tmp_path / "samples")
+    monkeypatch.chdir(tmp_path)
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+    at.run()
+    at.selectbox[0].set_value("logariasmos_1.pdf").run()
+    assert not at.warning or "ημερήσιο" not in at.warning[0].value
+    at.selectbox[0].set_value("logariasmos_2.pdf").run()
+    assert any("ημερήσιο όριο" in w.value for w in at.warning)
+    st.cache_resource.clear()
