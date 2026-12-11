@@ -6,7 +6,9 @@ Run with: streamlit run app.py
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -18,6 +20,8 @@ from bill_extractor.preprocessing import UnsupportedFileError, prepare_file
 from bill_extractor.schema import FORM_FIELDS
 
 SUBMISSIONS_DIR = Path("submissions")
+SAMPLES_DIR = Path("samples")
+MAX_EXTRACTIONS_PER_SESSION = 20
 
 st.set_page_config(page_title="Λογαριασμός → Φόρμα", layout="wide")
 settings = get_settings()
@@ -25,24 +29,53 @@ settings = get_settings()
 st.title("Συμπλήρωση φόρμας από λογαριασμό ρεύματος")
 st.caption(f"Μοντέλο: {settings.model} · effort: {settings.effort}")
 
-uploaded = st.file_uploader("Ανέβασε λογαριασμό (PDF, JPG ή PNG)", type=["pdf", "jpg", "jpeg", "png"])
-if uploaded is None:
+# Public demo protection: if APP_ACCESS_CODE is set, ask for it before any paid call.
+access_code = os.getenv("APP_ACCESS_CODE")
+if access_code and not st.session_state.get("authorized"):
+    entered = st.text_input("Κωδικός πρόσβασης", type="password")
+    if entered and hmac.compare_digest(entered, access_code):
+        st.session_state["authorized"] = True
+        st.rerun()
+    elif entered:
+        st.error("Λάθος κωδικός.")
     st.stop()
 
-data = uploaded.getvalue()
+st.info("Demo: δοκιμάστε με τους λογαριασμούς της άσκησης ή με δικά σας δοκιμαστικά αρχεία. "
+        "Μην ανεβάζετε πραγματικούς λογαριασμούς με προσωπικά δεδομένα.")
+
+samples = sorted(SAMPLES_DIR.glob("*.pdf")) if SAMPLES_DIR.exists() else []
+source = st.radio("Πηγή", ["Δείγμα της άσκησης", "Ανέβασμα αρχείου"], horizontal=True,
+                  label_visibility="collapsed") if samples else "Ανέβασμα αρχείου"
+
+if source == "Δείγμα της άσκησης":
+    choice = st.selectbox("Λογαριασμός", [p.name for p in samples], index=None,
+                          placeholder="Διάλεξε λογαριασμό")
+    if choice is None:
+        st.stop()
+    data, filename = (SAMPLES_DIR / choice).read_bytes(), choice
+else:
+    uploaded = st.file_uploader("Ανέβασε λογαριασμό (PDF, JPG ή PNG)", type=["pdf", "jpg", "jpeg", "png"])
+    if uploaded is None:
+        st.stop()
+    data, filename = uploaded.getvalue(), uploaded.name
+
 file_id = hashlib.sha256(data).hexdigest()[:16]
 
 # Streamlit reruns the script on every interaction; cache the result per file
 # so that editing the form does not trigger a new (paid) model call.
 if st.session_state.get("file_id") != file_id:
+    if st.session_state.get("n_extractions", 0) >= MAX_EXTRACTIONS_PER_SESSION:
+        st.warning("Έφτασες το όριο εξαγωγών για αυτή την επίσκεψη.")
+        st.stop()
     try:
         with st.spinner("Διαβάζω τον λογαριασμό..."):
-            result = extract_bill(data, uploaded.name, settings=settings)
+            result = extract_bill(data, filename, settings=settings)
     except (UnsupportedFileError, ExtractionError) as exc:
         st.error(str(exc))
         st.stop()
     st.session_state["file_id"] = file_id
     st.session_state["result"] = result
+    st.session_state["n_extractions"] = st.session_state.get("n_extractions", 0) + 1
 
 result = st.session_state["result"]
 
@@ -50,7 +83,7 @@ left, right = st.columns([1, 1], gap="large")
 
 with left:
     st.subheader("Ο λογαριασμός")
-    pages = prepare_file(data, uploaded.name, settings.max_pages,
+    pages = prepare_file(data, filename, settings.max_pages,
                          settings.max_image_edge, settings.image_token_budget)
     for i, img in enumerate(pages):
         st.image(img.jpeg_bytes, caption=f"Σελίδα {i + 1}", width="stretch")
@@ -85,7 +118,7 @@ with right:
             corrected = [n for n, v in values.items() if v.strip() != result.fields[n].value]
             record = {
                 "submitted_at": datetime.now().isoformat(timespec="seconds"),
-                "file_name": uploaded.name,
+                "file_name": filename,
                 "file_sha256_16": file_id,
                 "final_form": {n: v.strip() for n, v in values.items()},
                 "corrected_fields": corrected,
