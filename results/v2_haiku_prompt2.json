@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "n_bills": 3,
+    "n_failed": 0,
+    "mean_api_latency_s": 4.962,
+    "max_api_latency_s": 7.686,
+    "mean_cost_eur": 0.000849,
+    "total_cost_eur": 0.002546,
+    "evaluation": {
+      "field_accuracy": {
+        "full_name": "3/3",
+        "street_address": "3/3",
+        "postal_code": "3/3",
+        "city": "2/3",
+        "supply_number": "3/3"
+      },
+      "overall_accuracy": 0.933,
+      "errors": [
+        {
+          "file": "logariasmos_3.pdf",
+          "field": "city",
+          "predicted": "ΚΑΛΑΜΑΡΙΑΣ",
+          "expected": [
+            "ΚΑΛΑΜΑΡΙΑ"
+          ]
+        }
+      ]
+    }
+  },
+  "bills": {
+    "logariasmos_1.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "raw_value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "confidence": "high",
+          "source": "Παραλήπτης (ταχυδρομική διεύθυνση), σελίδα 1",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "raw_value": "ΛΕΥΚΑΔΟΣ 27",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου, σελίδα 1",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "11362",
+          "raw_value": "11362",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου (113 62 ΑΘΗΝΑ), σελίδα 1",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "raw_value": "ΑΘΗΝΑ",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου, σελίδα 1",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "raw_value": "1 00527419-03 6",
+          "confidence": "high",
+          "source": "Αριθμός παροχής, σελίδα 1",
+          "issues": []
+        }
+      },
+      "provider": "ΔΕΗ Α.Ε.",
+      "warnings": [
+        "Η διεύθυνση ακινήτου και η διεύθυνση αποστολής είναι ίδιες· ο ΤΚ εμφανίζεται ως 113 62 και γράφεται εδώ ως 11362 (5 ψηφία)."
+      ],
+      "metrics": {
+        "preprocess_s": 0.126,
+        "api_latency_s": 3.868,
+        "total_s": 3.993,
+        "input_tokens": 5371,
+        "output_tokens": 447,
+        "cost_usd": 0.000761,
+        "cost_eur": 0.0007,
+        "cost_calculation": "Input: 5371 tokens × $0.1/1M = $0.000537\nOutput: 447 tokens × $0.5/1M = $0.000224\nTotal: $0.000761 ÷ 1.0865 USD/EUR = €0.000700\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_2.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "raw_value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "confidence": "high",
+          "source": "Παραλήπτης (recipient block), σελίδα 1",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "raw_value": "ΣΜΥΡΝΗΣ 22",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή (Διεύθυνση Παροχής), σελίδα 1",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "13561",
+          "raw_value": "13561",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή, σελίδα 1",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "raw_value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή, σελίδα 1",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "raw_value": "1-07214837-09",
+          "confidence": "medium",
+          "source": "Αρ. Παροχής, σελίδα 1",
+          "issues": [
+            "Ο αριθμός παροχής έχει 11 ψηφία: πιθανώς λείπει το τελευταίο ψηφίο ελέγχου. Επιβεβαίωσε."
+          ]
+        }
+      },
+      "provider": "nrg",
+      "warnings": [
+        "Η διεύθυνση παραλήπτη (ΣΜΥΡΝΗΣ 14) διαφέρει από τη διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22). Χρησιμοποιήθηκε η διεύθυνση παροχής· ελέγξτε την πριν την υποβολή."
+      ],
+      "metrics": {
+        "preprocess_s": 0.127,
+        "api_latency_s": 3.332,
+        "total_s": 3.458,
+        "input_tokens": 5371,
+        "output_tokens": 456,
+        "cost_usd": 0.000765,
+        "cost_eur": 0.000704,
+        "cost_calculation": "Input: 5371 tokens × $0.1/1M = $0.000537\nOutput: 456 tokens × $0.5/1M = $0.000228\nTotal: $0.000765 ÷ 1.0865 USD/EUR = €0.000704\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_3.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "raw_value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "confidence": "high",
+          "source": "Στοιχεία αποστολής (παραλήπτης)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "raw_value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "confidence": "high",
+          "source": "ΤΑΥΤΟΤΗΤΑ ΠΑΡΟΧΗΣ - Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "55134",
+          "raw_value": "55134",
+          "confidence": "high",
+          "source": "ΤΑΥΤΟΤΗΤΑ ΠΑΡΟΧΗΣ - Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑΣ",
+          "raw_value": "ΚΑΛΑΜΑΡΙΑΣ",
+          "confidence": "medium",
+          "source": "ΑΝΑΛΥΣΗ ΧΡΕΩΝ ΥΠΕΡ ΤΡΙΤΩΝ (ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ) και παραλήπτης ΚΑΛΑΜΑΡΙΑ",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "raw_value": "221849307-02 5",
+          "confidence": "high",
+          "source": "ΤΑΥΤΟΤΗΤΑ ΠΑΡΟΧΗΣ - Αριθμός Παροχής",
+          "issues": []
+        }
+      },
+      "provider": "Protergia",
+      "warnings": [
+        "Η διεύθυνση παροχής αναφέρει την πόλη ΘΕΣΣΑΛΟΝΙΚΗΣ, ενώ ο λογαριασμός αναφέρει δήμο ΚΑΛΑΜΑΡΙΑΣ (χρεώσεις υπέρ τρίτων και παραλήπτης). Επιλέχθηκε ο ΚΑΛΑΜΑΡΙΑΣ· ελέγξτε το."
+      ],
+      "metrics": {
+        "preprocess_s": 0.15,
+        "api_latency_s": 7.686,
+        "total_s": 7.837,
+        "input_tokens": 5371,
+        "output_tokens": 1408,
+        "cost_usd": 0.001241,
+        "cost_eur": 0.001142,
+        "cost_calculation": "Input: 5371 tokens × $0.1/1M = $0.000537\nOutput: 1408 tokens × $0.5/1M = $0.000704\nTotal: $0.001241 ÷ 1.0865 USD/EUR = €0.001142\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    }
+  }
+}

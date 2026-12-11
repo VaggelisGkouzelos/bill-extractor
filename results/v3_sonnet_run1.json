@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "n_bills": 3,
+    "n_failed": 0,
+    "mean_api_latency_s": 4.845,
+    "max_api_latency_s": 5.098,
+    "mean_cost_eur": 0.014516,
+    "total_cost_eur": 0.043549,
+    "evaluation": {
+      "field_accuracy": {
+        "full_name": "3/3",
+        "street_address": "3/3",
+        "postal_code": "3/3",
+        "city": "3/3",
+        "supply_number": "3/3"
+      },
+      "overall_accuracy": 1.0,
+      "errors": []
+    }
+  },
+  "bills": {
+    "logariasmos_1.pdf": {
+      "model": "claude-sonnet-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "raw_value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "confidence": "high",
+          "source": "Στοιχεία παραλήπτη (σελίδα 1)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "raw_value": "ΛΕΥΚΑΔΟΣ 27",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "11362",
+          "raw_value": "113 62",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "raw_value": "ΑΘΗΝΑ",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "raw_value": "1 00527419-03 6",
+          "confidence": "high",
+          "source": "Αριθμός παροχής",
+          "issues": []
+        }
+      },
+      "provider": "ΔΕΗ",
+      "warnings": [],
+      "metrics": {
+        "preprocess_s": 0.122,
+        "api_latency_s": 4.347,
+        "total_s": 4.469,
+        "input_tokens": 5491,
+        "output_tokens": 296,
+        "cost_usd": 0.013942,
+        "cost_eur": 0.012832,
+        "cost_calculation": "Input: 5491 tokens × $2.0/1M = $0.010982\nOutput: 296 tokens × $10.0/1M = $0.002960\nTotal: $0.013942 ÷ 1.0865 USD/EUR = €0.012832\n(Anthropic list price for claude-sonnet-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_2.pdf": {
+      "model": "claude-sonnet-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "raw_value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "confidence": "medium",
+          "source": "Recipient block (envelope address)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "raw_value": "ΣΜΥΡΝΗΣ 22",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "13561",
+          "raw_value": "13561",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "raw_value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "raw_value": "1-07214837-09",
+          "confidence": "medium",
+          "source": "Αρ. Παροχής",
+          "issues": [
+            "Ο αριθμός παροχής έχει 11 ψηφία: πιθανώς λείπει το τελευταίο ψηφίο ελέγχου. Επιβεβαίωσε."
+          ]
+        }
+      },
+      "provider": "nrg",
+      "warnings": [
+        "Το όνομα προέρχεται από το πλαίσιο παραλήπτη και δεν υπάρχει ξεχωριστή ετικέτα δικαιούχου.",
+        "Η διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14) διαφέρει από τη διεύθυνση του μετρητή (ΣΜΥΡΝΗΣ 22). Χρησιμοποιήθηκε η διεύθυνση μετρητή.",
+        "Η πόλη είναι γραμμένη όπως τυπώνεται (ΑΓ.ΑΝΑΡΓΥΡΟΙ). Στη σελίδα 2 αναφέρεται ΔΗΜΟ ΑΓ ΑΝΑΡΓΥΡΩΝ-ΚΑΜΑΤΕΡΟΥ."
+      ],
+      "metrics": {
+        "preprocess_s": 0.112,
+        "api_latency_s": 5.098,
+        "total_s": 5.211,
+        "input_tokens": 5491,
+        "output_tokens": 580,
+        "cost_usd": 0.016782,
+        "cost_eur": 0.015446,
+        "cost_calculation": "Input: 5491 tokens × $2.0/1M = $0.010982\nOutput: 580 tokens × $10.0/1M = $0.005800\nTotal: $0.016782 ÷ 1.0865 USD/EUR = €0.015446\n(Anthropic list price for claude-sonnet-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_3.pdf": {
+      "model": "claude-sonnet-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "raw_value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "confidence": "high",
+          "source": "Recipient block",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "raw_value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "confidence": "high",
+          "source": "Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "55134",
+          "raw_value": "55134",
+          "confidence": "high",
+          "source": "Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "raw_value": "ΚΑΛΑΜΑΡΙΑ",
+          "confidence": "medium",
+          "source": "Recipient block / Ανάλυση Χρεώσεων Υπέρ Τρίτων (ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ)",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "raw_value": "221849307-02 5",
+          "confidence": "high",
+          "source": "Αριθμός Παροχής",
+          "issues": []
+        }
+      },
+      "provider": "Protergia",
+      "warnings": [
+        "Η Διεύθυνση Παροχής αναφέρει ΘΕΣΣΑΛΟΝΙΚΗ, ενώ το block παραλήπτη και οι χρεώσεις υπέρ τρίτων (ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ) αναφέρουν ΚΑΛΑΜΑΡΙΑ. Επιλέχθηκε η πιο συγκεκριμένη περιοχή (Καλαμαριά), παρακαλώ ελέγξτε."
+      ],
+      "metrics": {
+        "preprocess_s": 0.141,
+        "api_latency_s": 5.09,
+        "total_s": 5.232,
+        "input_tokens": 5491,
+        "output_tokens": 561,
+        "cost_usd": 0.016592,
+        "cost_eur": 0.015271,
+        "cost_calculation": "Input: 5491 tokens × $2.0/1M = $0.010982\nOutput: 561 tokens × $10.0/1M = $0.005610\nTotal: $0.016592 ÷ 1.0865 USD/EUR = €0.015271\n(Anthropic list price for claude-sonnet-5-5, checked 2026-12-11)"
+      }
+    }
+  }
+}

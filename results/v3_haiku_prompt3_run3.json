@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "n_bills": 3,
+    "n_failed": 0,
+    "mean_api_latency_s": 4.535,
+    "max_api_latency_s": 6.74,
+    "mean_cost_eur": 0.000828,
+    "total_cost_eur": 0.002485,
+    "evaluation": {
+      "field_accuracy": {
+        "full_name": "3/3",
+        "street_address": "3/3",
+        "postal_code": "3/3",
+        "city": "3/3",
+        "supply_number": "3/3"
+      },
+      "overall_accuracy": 1.0,
+      "errors": []
+    }
+  },
+  "bills": {
+    "logariasmos_1.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "raw_value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "confidence": "high",
+          "source": "Αποστολέας/παραλήπτης (διεύθυνση αλληλογραφίας)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "raw_value": "ΛΕΥΚΑΔΟΣ 27",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "11362",
+          "raw_value": "11362",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "raw_value": "ΑΘΗΝΑ",
+          "confidence": "high",
+          "source": "Διεύθυνση ακινήτου",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "raw_value": "1 00527419-03 6",
+          "confidence": "high",
+          "source": "Αριθμός παροχής",
+          "issues": []
+        }
+      },
+      "provider": "ΔΕΗ",
+      "warnings": [
+        "Η διεύθυνση ακινήτου και η διεύθυνση αλληλογραφίας είναι ίδιες· ο ταχυδρομικός κώδικας 11362 προέκυψε από τη γραμμή '113 62 ΑΘΗΝΑ'.",
+        "Ο δήμος αναγράφεται ως ΔΗΜΟΣ ΑΘΗΝΑΙΩΝ στη δευτερεύουσα σελίδα· η πόλη συμπληρώθηκε ως ΑΘΗΝΑ."
+      ],
+      "metrics": {
+        "preprocess_s": 0.119,
+        "api_latency_s": 4.253,
+        "total_s": 4.372,
+        "input_tokens": 5491,
+        "output_tokens": 494,
+        "cost_usd": 0.000796,
+        "cost_eur": 0.000733,
+        "cost_calculation": "Input: 5491 tokens × $0.1/1M = $0.000549\nOutput: 494 tokens × $0.5/1M = $0.000247\nTotal: $0.000796 ÷ 1.0865 USD/EUR = €0.000733\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_2.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "raw_value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "confidence": "high",
+          "source": "Αποστολέας/παραλήπτης (διεύθυνση αλληλογραφίας)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "raw_value": "ΣΜΥΡΝΗΣ 22",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "13561",
+          "raw_value": "13561",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "raw_value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "confidence": "high",
+          "source": "Δ/νση Μετρητή",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "raw_value": "1-07214837-09",
+          "confidence": "medium",
+          "source": "Ar. Παροχής",
+          "issues": [
+            "Ο αριθμός παροχής έχει 11 ψηφία: πιθανώς λείπει το τελευταίο ψηφίο ελέγχου. Επιβεβαίωσε."
+          ]
+        }
+      },
+      "provider": "nrg",
+      "warnings": [
+        "Η διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14, 13561 ΑΓ.ΑΝΑΡΓΥΡΟΙ) διαφέρει από τη διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22). Χρησιμοποιήθηκε η διεύθυνση παροχής."
+      ],
+      "metrics": {
+        "preprocess_s": 0.127,
+        "api_latency_s": 2.613,
+        "total_s": 2.74,
+        "input_tokens": 5491,
+        "output_tokens": 437,
+        "cost_usd": 0.000768,
+        "cost_eur": 0.000706,
+        "cost_calculation": "Input: 5491 tokens × $0.1/1M = $0.000549\nOutput: 437 tokens × $0.5/1M = $0.000218\nTotal: $0.000768 ÷ 1.0865 USD/EUR = €0.000706\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    },
+    "logariasmos_3.pdf": {
+      "model": "claude-haiku-5-5",
+      "n_pages": 2,
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "raw_value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "confidence": "high",
+          "source": "Στοιχεία αποστολής (παραλήπτης)",
+          "issues": []
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "raw_value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "confidence": "high",
+          "source": "Ταυτότητα Παροχής - Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "postal_code": {
+          "value": "55134",
+          "raw_value": "55134",
+          "confidence": "high",
+          "source": "Ταυτότητα Παροχής - Διεύθυνση Παροχής",
+          "issues": []
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "raw_value": "ΚΑΛΑΜΑΡΙΑ",
+          "confidence": "medium",
+          "source": "Ανάλυση χρεώσεων υπέρ τρίτων (ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ) και στοιχεία αποστολής",
+          "issues": []
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "raw_value": "221849307-02 5",
+          "confidence": "high",
+          "source": "Ταυτότητα Παροχής - Αριθμός Παροχής",
+          "issues": []
+        }
+      },
+      "provider": "Protergia",
+      "warnings": [
+        "Η διεύθυνση παροχής αναγράφει πόλη ΘΕΣΣΑΛΟΝΙΚΗΣ, ενώ η ανάλυση δημοτικών χρεώσεων και τα στοιχεία αποστολής αναφέρουν ΚΑΛΑΜΑΡΙΑ. Επιλέχθηκε η πιο συγκεκριμένη περιοχή ΚΑΛΑΜΑΡΙΑ· ελέγξτε την."
+      ],
+      "metrics": {
+        "preprocess_s": 0.147,
+        "api_latency_s": 6.74,
+        "total_s": 6.887,
+        "input_tokens": 5491,
+        "output_tokens": 1175,
+        "cost_usd": 0.001137,
+        "cost_eur": 0.001046,
+        "cost_calculation": "Input: 5491 tokens × $0.1/1M = $0.000549\nOutput: 1175 tokens × $0.5/1M = $0.000588\nTotal: $0.001137 ÷ 1.0865 USD/EUR = €0.001046\n(Anthropic list price for claude-haiku-5-5, checked 2026-12-11)"
+      }
+    }
+  }
+}

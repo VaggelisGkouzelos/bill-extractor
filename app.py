@@ -1,0 +1,105 @@
+"""Streamlit UI: upload a bill, review the pre-filled form, correct and submit.
+
+Run with: streamlit run app.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+
+import streamlit as st
+
+from bill_extractor.config import get_settings
+from bill_extractor.extractor import ExtractionError, extract_bill
+from bill_extractor.preprocessing import UnsupportedFileError, prepare_file
+from bill_extractor.schema import FORM_FIELDS
+
+SUBMISSIONS_DIR = Path("submissions")
+
+st.set_page_config(page_title="Λογαριασμός → Φόρμα", layout="wide")
+settings = get_settings()
+
+st.title("Συμπλήρωση φόρμας από λογαριασμό ρεύματος")
+st.caption(f"Μοντέλο: {settings.model} · effort: {settings.effort}")
+
+uploaded = st.file_uploader("Ανέβασε λογαριασμό (PDF, JPG ή PNG)", type=["pdf", "jpg", "jpeg", "png"])
+if uploaded is None:
+    st.stop()
+
+data = uploaded.getvalue()
+file_id = hashlib.sha256(data).hexdigest()[:16]
+
+# Streamlit reruns the script on every interaction; cache the result per file
+# so that editing the form does not trigger a new (paid) model call.
+if st.session_state.get("file_id") != file_id:
+    try:
+        with st.spinner("Διαβάζω τον λογαριασμό..."):
+            result = extract_bill(data, uploaded.name, settings=settings)
+    except (UnsupportedFileError, ExtractionError) as exc:
+        st.error(str(exc))
+        st.stop()
+    st.session_state["file_id"] = file_id
+    st.session_state["result"] = result
+
+result = st.session_state["result"]
+
+left, right = st.columns([1, 1], gap="large")
+
+with left:
+    st.subheader("Ο λογαριασμός")
+    pages = prepare_file(data, uploaded.name, settings.max_pages,
+                         settings.max_image_edge, settings.image_token_budget)
+    for i, img in enumerate(pages):
+        st.image(img.jpeg_bytes, caption=f"Σελίδα {i + 1}", width="stretch")
+
+with right:
+    st.subheader("Η φόρμα")
+    st.write("Έλεγξε τα στοιχεία. Τα πεδία με ⚠️ ή ❗ χρειάζονται προσοχή.")
+
+    for w in result.raw.warnings:
+        st.warning(w)
+
+    with st.form("bill_form"):
+        values: dict[str, str] = {}
+        for name, label in FORM_FIELDS.items():
+            fr = result.fields[name]
+            badge = "✅" if not fr.needs_review else ("❗" if fr.confidence == "low" else "⚠️")
+            help_text = f"Πηγή: {fr.source}"
+            if fr.issues:
+                help_text += "\n\n" + "\n".join(fr.issues)
+            values[name] = st.text_input(
+                f"{badge} {label}", value=fr.value, help=help_text, key=f"{file_id}_{name}"
+            )
+            for issue in fr.issues:
+                st.caption(f"↳ {issue}")
+        submitted = st.form_submit_button("Υποβολή", type="primary")
+
+    if submitted:
+        missing = [FORM_FIELDS[n] for n, v in values.items() if not v.strip()]
+        if missing:
+            st.error("Συμπλήρωσε: " + ", ".join(missing))
+        else:
+            corrected = [n for n, v in values.items() if v.strip() != result.fields[n].value]
+            record = {
+                "submitted_at": datetime.now().isoformat(timespec="seconds"),
+                "file_name": uploaded.name,
+                "file_sha256_16": file_id,
+                "final_form": {n: v.strip() for n, v in values.items()},
+                "corrected_fields": corrected,
+                "extraction": result.to_dict(),
+            }
+            SUBMISSIONS_DIR.mkdir(exist_ok=True)
+            out = SUBMISSIONS_DIR / f"{record['submitted_at'].replace(':', '-')}_{file_id}.json"
+            out.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+            st.success(f"Η φόρμα υποβλήθηκε. Διορθώθηκαν: {len(corrected)} πεδία.")
+            st.json(record["final_form"])
+
+    with st.expander("Μετρήσεις κλήσης (χρόνος, tokens, κόστος)"):
+        c = result.cost
+        st.metric("Χρόνος απόκρισης μοντέλου", f"{result.api_latency_s:.2f} s")
+        st.write(f"Σελίδες που στάλθηκαν: {result.n_pages} · Συνολικός χρόνος: {result.total_s:.2f} s")
+        st.write(f"Tokens: {c.input_tokens} είσοδος / {c.output_tokens} έξοδος")
+        st.code(c.calculation, language=None)

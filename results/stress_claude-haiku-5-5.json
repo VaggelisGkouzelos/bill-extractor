@@ -1,0 +1,1534 @@
+{
+  "summary": {
+    "n_cases": 39,
+    "n_failed_calls": 0,
+    "field_accuracy": 0.933,
+    "silent_errors": 1,
+    "total_cost_eur": 0.0323,
+    "per_variant": {
+      "clean": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 5.02
+      },
+      "tilt_7deg": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 8.49
+      },
+      "sideways_90": {
+        "correct": 13,
+        "total": 15,
+        "silent_errors": 1,
+        "mean_latency_s": 5.94
+      },
+      "perspective": {
+        "correct": 14,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 6.0
+      },
+      "blur_light": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 5.66
+      },
+      "blur_heavy": {
+        "correct": 7,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 6.64
+      },
+      "dark": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 4.15
+      },
+      "shadow": {
+        "correct": 13,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 3.87
+      },
+      "noise": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 5.69
+      },
+      "low_res_650px": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 5.43
+      },
+      "jpeg_q12": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 4.3
+      },
+      "phone_photo": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 5.22
+      },
+      "exif_rotated": {
+        "correct": 15,
+        "total": 15,
+        "silent_errors": 0,
+        "mean_latency_s": 4.27
+      }
+    }
+  },
+  "cases": [
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "clean",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.831,
+      "input_tokens": 3937,
+      "output_tokens": 652,
+      "cost_eur": 0.000662
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "tilt_7deg",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": true
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": true
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 8.252,
+      "input_tokens": 3950,
+      "output_tokens": 1171,
+      "cost_eur": 0.000902
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "sideways_90",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.734,
+      "input_tokens": 3937,
+      "output_tokens": 585,
+      "cost_eur": 0.000632
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "perspective",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.762,
+      "input_tokens": 3904,
+      "output_tokens": 958,
+      "cost_eur": 0.0008
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "blur_light",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.36,
+      "input_tokens": 3937,
+      "output_tokens": 878,
+      "cost_eur": 0.000766
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "blur_heavy",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": true
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": true
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": true
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        }
+      },
+      "n_correct": 4,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.132,
+      "input_tokens": 3937,
+      "output_tokens": 1303,
+      "cost_eur": 0.000962
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "dark",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 2.945,
+      "input_tokens": 3937,
+      "output_tokens": 542,
+      "cost_eur": 0.000612
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "shadow",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.597,
+      "input_tokens": 3937,
+      "output_tokens": 684,
+      "cost_eur": 0.000677
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "noise",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.526,
+      "input_tokens": 3937,
+      "output_tokens": 449,
+      "cost_eur": 0.000569
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "low_res_650px",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.453,
+      "input_tokens": 3937,
+      "output_tokens": 826,
+      "cost_eur": 0.000742
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "jpeg_q12",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.274,
+      "input_tokens": 3937,
+      "output_tokens": 402,
+      "cost_eur": 0.000547
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "phone_photo",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.935,
+      "input_tokens": 3950,
+      "output_tokens": 757,
+      "cost_eur": 0.000712
+    },
+    {
+      "bill": "logariasmos_1.pdf",
+      "variant": "exif_rotated",
+      "fields": {
+        "full_name": {
+          "value": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΛΕΥΚΑΔΟΣ 27",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "11362",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΘΗΝΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 00527419-03 6",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.503,
+      "input_tokens": 3937,
+      "output_tokens": 679,
+      "cost_eur": 0.000675
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "clean",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.531,
+      "input_tokens": 3937,
+      "output_tokens": 920,
+      "cost_eur": 0.000786
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "tilt_7deg",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": true
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": true
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 9.497,
+      "input_tokens": 3916,
+      "output_tokens": 2118,
+      "cost_eur": 0.001335
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "sideways_90",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΩΝ",
+          "correct": false,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 4,
+      "n_silent_errors": 1,
+      "api_latency_s": 6.109,
+      "input_tokens": 3937,
+      "output_tokens": 1213,
+      "cost_eur": 0.000921
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "perspective",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.537,
+      "input_tokens": 3950,
+      "output_tokens": 768,
+      "cost_eur": 0.000717
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "blur_light",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.553,
+      "input_tokens": 3937,
+      "output_tokens": 993,
+      "cost_eur": 0.000819
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "blur_heavy",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 14",
+          "correct": false,
+          "flagged": true
+        },
+        "postal_code": {
+          "value": "12351",
+          "correct": false,
+          "flagged": true
+        },
+        "city": {
+          "value": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        }
+      },
+      "n_correct": 2,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.987,
+      "input_tokens": 3937,
+      "output_tokens": 1140,
+      "cost_eur": 0.000887
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "dark",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.294,
+      "input_tokens": 3937,
+      "output_tokens": 928,
+      "cost_eur": 0.000789
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "shadow",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.18,
+      "input_tokens": 3937,
+      "output_tokens": 818,
+      "cost_eur": 0.000739
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "noise",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 6.335,
+      "input_tokens": 3937,
+      "output_tokens": 995,
+      "cost_eur": 0.00082
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "low_res_650px",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.33,
+      "input_tokens": 3937,
+      "output_tokens": 1054,
+      "cost_eur": 0.000847
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "jpeg_q12",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.128,
+      "input_tokens": 3937,
+      "output_tokens": 813,
+      "cost_eur": 0.000736
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "phone_photo",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.1,
+      "input_tokens": 3916,
+      "output_tokens": 1027,
+      "cost_eur": 0.000833
+    },
+    {
+      "bill": "logariasmos_2.pdf",
+      "variant": "exif_rotated",
+      "fields": {
+        "full_name": {
+          "value": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΣΜΥΡΝΗΣ 22",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "13561",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+          "correct": true,
+          "flagged": false
+        },
+        "supply_number": {
+          "value": "1 07214837-09",
+          "correct": true,
+          "flagged": true
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.452,
+      "input_tokens": 3937,
+      "output_tokens": 817,
+      "cost_eur": 0.000738
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "clean",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 6.687,
+      "input_tokens": 3937,
+      "output_tokens": 1229,
+      "cost_eur": 0.000928
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "tilt_7deg",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.735,
+      "input_tokens": 3916,
+      "output_tokens": 1567,
+      "cost_eur": 0.001082
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "sideways_90",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΛΑΜΑΡΙΑ",
+          "correct": false,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 4,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.985,
+      "input_tokens": 3937,
+      "output_tokens": 1627,
+      "cost_eur": 0.001111
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "perspective",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΛΑΜΑΡΙΑ",
+          "correct": false,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 4,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.712,
+      "input_tokens": 3950,
+      "output_tokens": 1218,
+      "cost_eur": 0.000924
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "blur_light",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.069,
+      "input_tokens": 3937,
+      "output_tokens": 1348,
+      "cost_eur": 0.000983
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "blur_heavy",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": true
+        },
+        "street_address": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        },
+        "postal_code": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        },
+        "city": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        }
+      },
+      "n_correct": 1,
+      "n_silent_errors": 0,
+      "api_latency_s": 6.81,
+      "input_tokens": 3937,
+      "output_tokens": 1358,
+      "cost_eur": 0.000987
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "dark",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.221,
+      "input_tokens": 3937,
+      "output_tokens": 1177,
+      "cost_eur": 0.000904
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "shadow",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
+          "correct": false,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "",
+          "correct": false,
+          "flagged": true
+        }
+      },
+      "n_correct": 3,
+      "n_silent_errors": 0,
+      "api_latency_s": 3.837,
+      "input_tokens": 3937,
+      "output_tokens": 658,
+      "cost_eur": 0.000665
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "noise",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 7.223,
+      "input_tokens": 3937,
+      "output_tokens": 1334,
+      "cost_eur": 0.000976
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "low_res_650px",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 6.499,
+      "input_tokens": 3937,
+      "output_tokens": 1253,
+      "cost_eur": 0.000939
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "jpeg_q12",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 5.504,
+      "input_tokens": 3937,
+      "output_tokens": 1112,
+      "cost_eur": 0.000874
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "phone_photo",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": false
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 6.614,
+      "input_tokens": 3916,
+      "output_tokens": 1377,
+      "cost_eur": 0.000994
+    },
+    {
+      "bill": "logariasmos_3.pdf",
+      "variant": "exif_rotated",
+      "fields": {
+        "full_name": {
+          "value": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+          "correct": true,
+          "flagged": false
+        },
+        "street_address": {
+          "value": "ΜΑΚΕΔΟΝΙΑΣ 41",
+          "correct": true,
+          "flagged": false
+        },
+        "postal_code": {
+          "value": "55134",
+          "correct": true,
+          "flagged": true
+        },
+        "city": {
+          "value": "ΚΑΛΑΜΑΡΙΑ",
+          "correct": true,
+          "flagged": true
+        },
+        "supply_number": {
+          "value": "2 21849307-02 5",
+          "correct": true,
+          "flagged": false
+        }
+      },
+      "n_correct": 5,
+      "n_silent_errors": 0,
+      "api_latency_s": 4.856,
+      "input_tokens": 3937,
+      "output_tokens": 713,
+      "cost_eur": 0.00069
+    }
+  ]
+}

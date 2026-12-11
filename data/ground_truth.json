@@ -1,0 +1,27 @@
+{
+  "_comment": "Ground truth for the sample bills. Each field lists accepted values; comparison ignores case, accents and punctuation.",
+  "logariasmos_1.pdf": {
+    "_notes": "ΔΕΗ. Διεύθυνση αλληλογραφίας = διεύθυνση ακινήτου.",
+    "full_name": ["ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ"],
+    "street_address": ["ΛΕΥΚΑΔΟΣ 27"],
+    "postal_code": ["11362"],
+    "city": ["ΑΘΗΝΑ"],
+    "supply_number": ["1 00527419-03 6"]
+  },
+  "logariasmos_2.pdf": {
+    "_notes": "nrg. ΠΑΓΙΔΑ: αλληλογραφία στη ΣΜΥΡΝΗΣ 14, παροχή (Δ/νση Μετρητή) στη ΣΜΥΡΝΗΣ 22. Ο αριθμός παροχής τυπώνεται με 11 ψηφία.",
+    "full_name": ["ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ"],
+    "street_address": ["ΣΜΥΡΝΗΣ 22"],
+    "postal_code": ["13561"],
+    "city": ["ΑΓ.ΑΝΑΡΓΥΡΟΙ", "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ"],
+    "supply_number": ["1-07214837-09"]
+  },
+  "logariasmos_3.pdf": {
+    "_notes": "Protergia. ΠΑΓΙΔΑ: η Ταυτότητα Παροχής γράφει ΘΕΣΣΑΛΟΝΙΚΗΣ (νομός), ενώ ο παραλήπτης και τα δημοτικά τέλη (ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ) δείχνουν Καλαμαριά.",
+    "full_name": ["ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ"],
+    "street_address": ["ΜΑΚΕΔΟΝΙΑΣ 41"],
+    "postal_code": ["55134"],
+    "city": ["ΚΑΛΑΜΑΡΙΑ"],
+    "supply_number": ["221849307-02 5"]
+  }
+}
